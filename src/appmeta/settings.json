@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "version": 2,
+  "fields": {
+    "handle": {
+      "label": "Codeforces handle",
+      "type": "string",
+      "default": "",
+      "max_length": 24
+    },
+    "contest_id": {
+      "label": "Contest number",
+      "description": "0 for live contests: the bar finds them itself. For a virtual contest: the number from its link, 2040 for codeforces.com/contest/2040.",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 99999,
+      "step": 1
+    },
+    "minutes_per_500": {
+      "label": "Minutes per 500 points",
+      "description": "Each task gets time by its points: with 10, a 500-point task gets 10 minutes, a 1000-point task 20, a 1500-point task 30. Rounds without points count the first task as 500, the second as 1000 and so on.",
+      "type": "integer",
+      "default": 10,
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    "background": {
+      "label": "Animated background",
+      "description": "Matrix rain behind the contest screen.",
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
