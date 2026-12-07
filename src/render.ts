@@ -204,11 +204,12 @@ export function frontScreen(
       if (Math.abs(step) > BAR_WIDTH) break;
     }
     used[x] = true;
-    out.push(rect(`mark_${idx}`, x, MARK_Y, 1, MARK_H, colorOf(idx)));
+    // Above the bar's frame and fill, so each mark is one solid line.
+    out.push({ ...rect(`mark_${idx}`, x, MARK_Y, 1, MARK_H, colorOf(idx)), z_index: FG_Z + 1 });
   }
 
   // Where the current problem is due.
-  if (current !== null) out.push(rect("next_deadline", barX(current.deadline), MARK_Y, 1, MARK_H, overdue ? RED : DIM));
+  if (current !== null) out.push({ ...rect("next_deadline", barX(current.deadline), MARK_Y, 1, MARK_H, overdue ? RED : DIM), z_index: FG_Z + 1 });
 
   // Checklist on the right: a stripe per problem in its difficulty color, a green pixel once solved.
   for (let i = 0; i < schedule.length && i * 2 <= 15; i++) {

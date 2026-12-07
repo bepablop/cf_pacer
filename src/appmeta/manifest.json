@@ -2,7 +2,7 @@
   "format_version": 1,
   "id": "io.github.bepablop.cf_pacer",
   "name": "CF Pacer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "api_version": "27.14.0",
   "heap_size_kib": 256,
   "description": "Codeforces contest pacing",
